@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FDS MINI CONCERT</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f0fdf4; /* 淡淡的清新绿背景 */
+            font-family: 'PingFang SC', sans-serif;
+            text-align: center;
+        }
+        #question { font-size: 1.5rem; margin-bottom: 2rem; color: #166534; }
+        .buttons { display: flex; gap: 20px; align-items: center; }
+        
+        /* 按钮基础样式 */
+        button {
+            padding: 10px 25px;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        #yesBtn { background-color: #22c55e; color: white; font-size: 16px; }
+        #noBtn { background-color: #e2e8f0; color: #64748b; }
+
+        /* 隐藏的消息部分 */
+        #message { display: none; padding: 20px; }
+        .love-words { line-height: 1.8; color: #374151; white-space: pre-line; }
+    </style>
+</head>
+<body>
+
+    <div id="quiz">
+        <h2 id="question">你想不想来 FDS MINI CONCERT？</h2>
+        <div class="buttons">
+            <button id="yesBtn" onclick="showLove()">超级想</button>
+            <button id="noBtn" onclick="growYes()">想</button>
+        </div>
+    </div>
+
+    <div id="message">
+        <h1 style="color: #15803d;">我也想你</h1>
+        <div class="love-words">
+            <!-- 这里写你想说的话 -->
+            亲爱的，
+            很高兴能在 Mini Concert 见到你。
+            这是我们专属的时刻...
+            （此处根据你的心意自由发挥）
+        </div>
+    </div>
+
+    <script>
+        let yesSize = 16;
+        let noClicks = 0;
+
+        function growYes() {
+            noClicks++;
+            // 让“超级想”按钮变大
+            yesSize += 15; 
+            document.getElementById('yesBtn').style.fontSize = yesSize + 'px';
+            document.getElementById('yesBtn').style.padding = (yesSize/2) + 'px ' + (yesSize) + 'px';
+            
+            // 提示语变换
+            const tips = ["按错啦", "再考虑一下？", "真的不想吗？", "乖，点隔壁那个"];
+            if(noClicks < tips.length) {
+                document.getElementById('noBtn').innerText = tips[noClicks-1];
+            }
+        }
+
+        function showLove() {
+            document.getElementById('quiz').style.display = 'none';
+            document.getElementById('message').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
